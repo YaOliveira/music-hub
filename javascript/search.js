@@ -1,4 +1,11 @@
-
+module.exports = {
+    
+  function () {
+      console.log('aqui')
+      getMusHomeInfofromDb();
+      choiceMus();
+      }
+}
 
 const Cronofy = require('cronofy');
 

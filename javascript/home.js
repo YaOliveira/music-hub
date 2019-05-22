@@ -1,13 +1,17 @@
 //DOM
 window.onload = function () {
-    getMusHomeInfofromDb();
+getMusHomeInfofromDb();
+choiceMus();
+
 };
 
 
+
 function printMusProfileInfo(musicians) {
-return `
+    return `
     
-<div class="container-fluid">
+<div id="x" class="container-fluid">
+<button type="submit" id="teste">Teste</button>
     <div class="row">
         <div class="col-12 mt-3">
             <div class="card">
@@ -29,12 +33,9 @@ return `
         </div>
     </div>
 </div>`
-    // getMusHomeInfofromDb(user.name);
-    // document.getElementById('btn-offer-login').addEventListener('click', loginAfterOffer);
-    // document.getElementById('btn-offer-register').addEventListener('click', registerAfterOffer);
 }
 
-//home - final
+//home
 
 function getMusHomeInfofromDb() {
 
@@ -43,49 +44,54 @@ function getMusHomeInfofromDb() {
             searchMus(snapshot);
 
         });
- }
- 
- function searchMus(snapshot) {
-    
-        snapshot.forEach(function(childSnapshot) {
-            let musicians = childSnapshot.val();
-            const div = document.createElement('div');
-            div.innerHTML = printMusProfileInfo(musicians);
-            document.getElementById('mus-home').appendChild(div);
-           
-            printMusProfileInfo(musicians);
-            filter(musicians);
-          });
-    }
+}
 
-    var input = document.querySelector('#leticia');
-     var button = document.querySelector('#bruna');
-     var select = document.querySelector('select');
+function searchMus(snapshot) {
 
-    function filter(musicians) {
-        let data = [musicians];
-        data.push(musicians)
-        
-        console.log(data)
+    snapshot.forEach(function (childSnapshot) {
+        let musicians = childSnapshot.val();
+        const div = document.createElement('div');
+        div.innerHTML = printMusProfileInfo(musicians);
+        document.getElementById('mus-home').appendChild(div);
 
-   
-    
-     button.addEventListener('click', function () {
-    
-         console.log(musicians)
-        var val = input.value;
-        var prop = select.value;
-        musicians.filter(musicians => {
-            console.log(musicians.name)
-            if (val == musicians[prop]) {
-                var div = document.createElement('div');
-     
-                div.innerHTML = template(musicians.name, musicians.instruments, musicians.cost, musicians.places, musicians.genres)
-                area.appendChild(div)
-            }
-        })
-     });
-     }
-     function template(name, instruments, cost, places, genres) {
-        return `<a href= >${name}</a> <p>${instruments}</p> <p>${cost}</p> <p>${places}</p> <p>${genres}</p>`
-     }
+        printMusProfileInfo(musicians);
+    });
+}
+
+// filter
+
+// chamada para API
+function choiceMus() {
+    var el = document.getElementById("teste"); 
+    el.addEventListener("click", function(){
+        console.log('oi')
+    }); 
+
+}
+
+const Cronofy = require('cronofy');
+const user = "mus07"
+
+const client = new Cronofy({
+    access_token: 'AhMoYR5oMOuLNhRrnau8GzKE_6TguMau',
+});
+
+const options = {
+    tzid: 'Etc/UTC'
+};
+
+// Criar um filter para trazer apenas eventos 
+// iguais a const user
+client.readEvents(options)
+    .then(function (response) {
+        const events = response.events;
+        // console.log(events)
+        // console.log(events.indexOf('mus07'))
+        const deu = events.filter((element) => element.organizer.display_name === user)
+
+
+        // console.log(events[0].organizer.display_name)
+        console.log(deu)
+
+    })
+
